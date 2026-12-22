@@ -67,4 +67,5 @@ jobs:
             ghcr.io/${{ github.repository }}:latest
 
       - name: Print image digest
-        run: echo "Image digest: ${{ steps.build-push.outputs.digest }}"
+        run: |
+  echo "Image digest: ${{ steps.build-push.outputs.digest }}"
