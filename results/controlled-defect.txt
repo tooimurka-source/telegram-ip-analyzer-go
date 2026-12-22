@@ -1,0 +1,12 @@
+﻿Baseline test:
+ok  	telegram-ip-analyzer-go/internal/iputil	0.913s
+
+Defect introduced: loopback addresses are no longer rejected.
+--- FAIL: TestClassify (0.00s)
+    ip_test.go:20: Classify("127.0.0.1") = 2, want 1
+FAIL
+FAIL	telegram-ip-analyzer-go/internal/iputil	0.995s
+FAIL
+
+After restoration:
+ok  	telegram-ip-analyzer-go/internal/iputil	(cached)

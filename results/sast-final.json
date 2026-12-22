@@ -1,0 +1,77 @@
+{
+	"Golang errors": {},
+	"Issues": [
+		{
+			"severity": "HIGH",
+			"confidence": "LOW",
+			"cwe": {
+				"id": "400",
+				"url": "https://cwe.mitre.org/data/definitions/400.html"
+			},
+			"rule_id": "G118",
+			"details": "Long-running loop performs calls without a ctx.Done() cancellation guard",
+			"file": "C:\\Users\\tonyo\\Documents\\Codex\\2026-09-29\\d\\outputs\\telegram-ip-analyzer-go\\main.go",
+			"code": "48: \t\tif err != nil {\n49: \t\t\tlog.Printf(\"Помилка отримання оновлень Telegram: %v\", err)\n50: \t\t\ttime.Sleep(3 * time.Second)\n",
+			"line": "49",
+			"column": "85",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "22",
+				"url": "https://cwe.mitre.org/data/definitions/22.html"
+			},
+			"rule_id": "G304",
+			"details": "Potential file inclusion via variable",
+			"file": "C:\\Users\\tonyo\\Documents\\Codex\\2026-09-29\\d\\outputs\\telegram-ip-analyzer-go\\internal\\config\\env.go",
+			"code": "11: func LoadEnvFile(path string) error {\n12: \tcontents, err := os.ReadFile(path)\n13: \tif errors.Is(err, os.ErrNotExist) {\n",
+			"line": "12",
+			"column": "19",
+			"nosec": false,
+			"suppressions": null,
+			"autofix": "Consider using os.Root to scope file access under a fixed root (Go \u003e=1.24). Prefer root.Open/root.Stat over os.Open/os.Stat to prevent directory traversal."
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "276",
+				"url": "https://cwe.mitre.org/data/definitions/276.html"
+			},
+			"rule_id": "G301",
+			"details": "Expect directory permissions to be 0750 or less",
+			"file": "C:\\Users\\tonyo\\Documents\\Codex\\2026-09-29\\d\\outputs\\telegram-ip-analyzer-go\\cmd\\loadtest\\main.go",
+			"code": "123: \tif *output != \"\" {\n124: \t\tif err := os.MkdirAll(filepath.Dir(*output), 0o755); err != nil {\n125: \t\t\tfmt.Fprintln(os.Stderr, err)\n",
+			"line": "124",
+			"column": "13",
+			"nosec": false,
+			"suppressions": null
+		},
+		{
+			"severity": "MEDIUM",
+			"confidence": "HIGH",
+			"cwe": {
+				"id": "276",
+				"url": "https://cwe.mitre.org/data/definitions/276.html"
+			},
+			"rule_id": "G306",
+			"details": "Expect WriteFile permissions to be 0600 or less",
+			"file": "C:\\Users\\tonyo\\Documents\\Codex\\2026-09-29\\d\\outputs\\telegram-ip-analyzer-go\\cmd\\loadtest\\main.go",
+			"code": "127: \t\t}\n128: \t\tif err := os.WriteFile(*output, encoded, 0o644); err != nil {\n129: \t\t\tfmt.Fprintln(os.Stderr, err)\n",
+			"line": "128",
+			"column": "13",
+			"nosec": false,
+			"suppressions": null
+		}
+	],
+	"Stats": {
+		"files": 8,
+		"lines": 723,
+		"nosec": 0,
+		"found": 4
+	},
+	"GosecVersion": "dev"
+}

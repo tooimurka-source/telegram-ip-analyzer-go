@@ -1,0 +1,11 @@
+﻿.git
+.github
+results
+scripts
+.env
+.env.*
+*.log
+*.json
+*.jsonl
+*.out
+*.txt

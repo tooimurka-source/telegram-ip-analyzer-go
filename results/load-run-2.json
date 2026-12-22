@@ -1,0 +1,11 @@
+{
+  "operations": 120,
+  "concurrency": 10,
+  "successes": 120,
+  "errors": 0,
+  "duration_ms": 2.616,
+  "p95_ms": 0.529,
+  "throughput_operations_per_second": 45857.535921736475,
+  "p95_limit_ms": 1000,
+  "passed": true
+}
