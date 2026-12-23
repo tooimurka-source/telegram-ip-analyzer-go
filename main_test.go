@@ -28,6 +28,7 @@ func transportResponse(status int, body string) *http.Response {
 }
 
 func TestProcessUpdatesOnceE2E(t *testing.T) {
+	t.Fatal("test failure")
 	var mutex sync.Mutex
 	var apiCalls int
 	var sent []url.Values
